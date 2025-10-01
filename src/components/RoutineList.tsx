@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import Image from "next/image"
 import { StudyRoutine } from "@/types"
 
 interface RoutineListProps {
@@ -81,9 +82,18 @@ export default function RoutineList({
     <div className="max-w-4xl mx-auto">
       <div className="flex items-start justify-between mb-8 gap-4">
         <div className="flex-1 min-w-0">
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
-            Study Tracker
-          </h1>
+          <div className="flex items-center gap-3 mb-2">
+            <Image
+              src="/images/logo.png"
+              alt="Study Tracker Logo"
+              width={40}
+              height={40}
+              className="w-8 h-8 md:w-10 md:h-10 object-contain"
+            />
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+              Study Tracker
+            </h1>
+          </div>
           <p className="text-gray-600 mt-2 text-sm md:text-base">
             Manage your study routines and track your progress
           </p>
@@ -133,8 +143,8 @@ export default function RoutineList({
                     </h3>
                     <div className="space-y-1 text-sm text-gray-600">
                       <p>
-                        {routine.subjects.length} subjects • {routine.duration}{" "}
-                        days
+                        {routine.subjects?.length || 0} subjects •{" "}
+                        {routine.duration} days
                       </p>
                       <p>Started: {routine.startDate.toLocaleDateString()}</p>
                       {isCompleted ? (
@@ -177,14 +187,16 @@ export default function RoutineList({
                 <div className="mb-4">
                   <p className="text-sm text-gray-600 mb-2">Subjects:</p>
                   <div className="flex flex-wrap gap-2">
-                    {routine.subjects.map((subject) => (
+                    {routine.subjects?.map((subject) => (
                       <span
                         key={subject.name}
                         className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs"
                       >
                         {subject.name} ({subject.timeAllocation}h)
                       </span>
-                    ))}
+                    )) || (
+                      <span className="text-gray-500 text-xs">No subjects</span>
+                    )}
                   </div>
                 </div>
 
